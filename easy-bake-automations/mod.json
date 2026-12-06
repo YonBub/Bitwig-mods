@@ -1,0 +1,63 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "easy-bake-automations",
+    "name": "Automation: LFO Shape Printing for Parameters",
+    "version": "0.1.0-dev.2",
+    "author": "YonB\u00fcb",
+    "description": "Easily print LFO shapes to any device lane by setting the shape details in the inspector and choosing the parameter to bake it to.",
+    "area": "Automation"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar"
+  },
+  "targets": {
+    "com.bitwig.ramona.core.AVL.RpC": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/AVL",
+      "name": "RpC",
+      "descriptor": "()Z"
+    },
+    "com.bitwig.ramona.core.AVL.cfM": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/AVL",
+      "name": "cfM",
+      "descriptor": "(Ljava/lang/String;[Lcom/bitwig/ramona/core/IOJ;)Z"
+    }
+  },
+  "hooks": [],
+  "fields": [],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "inspector",
+      "consumer": "inspector-composition-framework",
+      "descriptor": "inspector-blocks.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "opens": [
+    "com.bitwig.ramona.core.AVL.RpC",
+    "com.bitwig.ramona.core.AVL.cfM"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "inspector-composition-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ]
+}
